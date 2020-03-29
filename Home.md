@@ -13,6 +13,35 @@
         </dependency>
 ```
 
+# 启动PiPin服务
+
+
+```java
+
+        //启动管理服务器，用于管理集成项目，任务等。端口为8989
+        new ManagementServer().start();
+
+        //启动PiPin服务器，用于接收外部数据。端口为8080
+        new PipinServer().start();
+
+        //启动Job调度器，调度器运行与单独线程。
+        Scheduler scheduler = new Scheduler();
+        scheduler.scheduleAll();
+
+```
+
+详见实例项目 [https://github.com/pidata/pipin-examples](url)
+
+# 环境依赖：
+
+运行pipin-core 需要mongodb
+
+运行pipin-scheduler 需要zookeeper
+
+可以根据需要自行选择
+
+
+
 # 以推的方式收取数据
 
 启动PipinServer后，可以通过对应项目的endpoint接口推送上传数据
