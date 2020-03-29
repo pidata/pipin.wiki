@@ -30,7 +30,7 @@
 
 ```
 
-详见实例项目 [https://github.com/pidata/pipin-examples](url)
+详见 [实例项目](https://github.com/pidata/pipin-examples)
 
 # 环境依赖：
 
