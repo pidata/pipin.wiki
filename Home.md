@@ -89,6 +89,89 @@ MongoEntitySink会以entity名做为collection的名字，写入Mongo DB中。
 
 ## 关于Traversal
 
+Traversal提供了数据拉取的实现。
+
+默认的Traversal为 SimpleTraversal。
+
+SimpleTraversal可以从Spring风格的Restful接口中拉取数据。
+
+
+自定义的Travesal可能需要实现以下的方法。
+
+```java
+
+public class CustomPageableTraversal extends SimpleTraversal {
+
+    public CustomPageableTraversal(String uri, String pageParameter, int pageStartFrom, PollSettings pollSettings, ActorSystem actorSystem, Logger log) {
+        super(uri, pageParameter, pageStartFrom, pollSettings, actorSystem, log);
+    }
+
+    /***
+     * 组装POST请求中的BODY
+     * @return
+     */
+    @Override
+    public String getBody() 
+
+    /***
+     * 额外的参数，比如分页参数
+     * @return
+     */
+    @Override
+    public Map<String, String> extraParamsMap() 
+
+    /***
+     * 指定HTTP headers
+     * @return
+     */
+    @Override
+    public String[][] headers() 
+
+    /***
+     * 生成请求中的所需要的token
+     * @return
+     */
+    @Override
+    public TokenAuthorizator getTokenAuthorizator()
+
+    /***
+     * 结果【列表】所在的字段
+     * @return
+     */
+    @Override
+    public String getContentField() 
+
+    /***
+     * 判断是否为最后一页的依据
+     * @return
+     */
+    @Override
+    public boolean endPage(Document doc)
+    
+    /***
+     * 进入下一页前的回调
+     * @return
+     */
+    @Override
+    public void onPageNext(Document doc) 
+}
+
+```
+
+
 ## 关于JobTrigger
+
+jobTrigger用于指定Scheduler的触发机制，目前支持CRON形式触发。
+
+```json
+{
+  "jobTrigger": {
+    "key": "abc",
+    "cron": "0/15 * * * * ?",
+    "priority": 0,
+    "misfireInstruction": 0
+  }
+}
+```
 
 
